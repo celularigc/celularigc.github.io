@@ -54,6 +54,7 @@
             try {
               var doc = document;
               var el = doc.documentElement;
+              el.classList.toggle('igc-force-landscape-player', mode === 'landscape');
               if (mode === 'landscape') {
                 var fs = doc.fullscreenElement || doc.webkitFullscreenElement;
                 if (!fs) {
@@ -251,6 +252,125 @@
       aspect-ratio: auto !important;
     }
 
+    /* Live TV Fullscreen: esconde a barra superior (appbar/canais) e garante tela cheia real sem barra no topo */
+    .main-layout:has(.fullscreen-mode) > .appbar,
+    .main-layout:has(.fullscreen-mode) .appbar {
+      display: none !important;
+    }
+
+    .main-layout:has(.fullscreen-mode) > .d-flex.flex-grow-1 {
+      position: static !important;
+      overflow: visible !important;
+      transform: none !important;
+      contain: none !important;
+    }
+
+    .main-layout:has(.fullscreen-mode) .player-placeholder {
+      position: fixed !important;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      max-width: none !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      z-index: 2147483000 !important;
+      overflow: visible !important;
+      transform: none !important;
+      contain: none !important;
+    }
+
+    .live-player-container.fullscreen-mode {
+      position: fixed !important;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      z-index: 2147483000 !important;
+      background: #000 !important;
+    }
+
+    /* Garante players HTML5 em Fullscreen abrindo sempre em modo Horizontal (mesmo quando iOS Safari está em pé) */
+    @media (orientation: portrait) {
+      .main-layout:has(.fullscreen-mode) .navigation-menu,
+      .de-page:has(.de-fs-inapp) .de-topbar,
+      body:has(.fullscreen-mode, .de-fs-inapp, html.igc-force-landscape-player .player-container) #igc-install-fab,
+      html.igc-force-landscape-player #igc-install-fab {
+        display: none !important;
+      }
+
+      .de-page:has(.de-fs-inapp),
+      .de-page:has(.de-fs-inapp) .de-grid,
+      .de-page:has(.de-fs-inapp) .de-col,
+      .de-page:has(.de-fs-inapp) .de-right-fixed,
+      .de-page:has(.de-fs-inapp) .de-right-half--player,
+      .de-page:has(.de-fs-inapp) .de-player,
+      .de-page:has(.de-fs-inapp) .de-player__video,
+      .de-page:has(.de-fs-inapp) .depv-slot {
+        overflow: visible !important;
+        transform: none !important;
+        contain: none !important;
+        filter: none !important;
+        backdrop-filter: none !important;
+      }
+
+      .live-player-container.fullscreen-mode,
+      .depv-canvas.de-fs-inapp,
+      html.igc-force-landscape-player .player-container {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 100vh !important;
+        width: 100dvh !important;
+        height: 100vw !important;
+        max-width: none !important;
+        max-height: none !important;
+        transform: translate(-50%, -50%) rotate(90deg) !important;
+        transform-origin: center center !important;
+        z-index: 2147483000 !important;
+        background: #000 !important;
+        margin: 0 !important;
+        padding: env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px) env(safe-area-inset-top, 0px) !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+      }
+
+      .live-player-container.fullscreen-mode .video-wrapper-16x9-live,
+      .live-player-container.fullscreen-mode .rounded-video-wrapper,
+      .live-player-container.fullscreen-mode .live-video-player,
+      .depv-canvas.de-fs-inapp > div,
+      .depv-canvas.de-fs-inapp .video-wrapper-16x9-live,
+      .depv-canvas.de-fs-inapp .rounded-video-wrapper,
+      .depv-canvas.de-fs-inapp .live-video-player,
+      .depv-canvas.de-fs-inapp video,
+      html.igc-force-landscape-player .player-container .video-wrapper-16x9,
+      html.igc-force-landscape-player .player-container .video-wrapper-16x9 > div,
+      html.igc-force-landscape-player .player-container .video-js,
+      html.igc-force-landscape-player .player-container video {
+        position: relative !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+        min-height: 0 !important;
+        aspect-ratio: auto !important;
+      }
+
+      .live-player-container.fullscreen-mode video,
+      .depv-canvas.de-fs-inapp video {
+        object-fit: contain !important;
+      }
+    }
+
     /* Garante tela de Login sempre vertical quando o aparelho estiver em pé (qualquer largura) */
     @media (orientation: portrait) {
       .tv-login {
@@ -316,7 +436,7 @@
     /* =====================================================================
        VISÃO VERTICAL (PORTRAIT) — iPhone Safari & Android em pé
        ===================================================================== */
-    @media (max-width: 767px) and (orientation: portrait) {
+    @media (max-width: 900px) and (orientation: portrait) {
       .navigation-menu {
         padding-bottom: env(safe-area-inset-bottom, 0px) !important;
         height: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
@@ -504,6 +624,21 @@
         --t10h-pad-28: 18px !important;
       }
 
+      .t10h-bgbar {
+        height: auto !important;
+        min-height: 190px !important;
+      }
+
+      .t10h-head {
+        height: auto !important;
+        max-height: 52px !important;
+        margin-bottom: 6px !important;
+      }
+
+      .t10h-logo {
+        max-height: 46px !important;
+      }
+
       .t10h-bg {
         width: 100% !important;
         opacity: 0.45 !important;
@@ -553,6 +688,7 @@
 
       .scv-section {
         padding: 8px 0 !important;
+        content-visibility: visible !important;
       }
 
       .scv-head {
@@ -676,12 +812,20 @@
       }
 
       .de-player__video {
+        display: block !important;
+        position: relative !important;
+        overflow: hidden !important;
         flex: 0 0 auto !important;
         width: 100% !important;
         height: 210px !important;
         min-height: 210px !important;
         aspect-ratio: 16 / 9 !important;
         background: #000 !important;
+      }
+
+      .de-player__poster {
+        height: 100% !important;
+        min-height: 210px !important;
       }
 
       .de-player__video .depv-slot,
@@ -1237,7 +1381,7 @@
           }
         });
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (reg) {
+          navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(function (reg) {
             if (reg && typeof reg.update === 'function') reg.update().catch(function () {});
           }).catch(function () {});
         });

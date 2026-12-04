@@ -1,4 +1,4 @@
-const CACHE_NAME = 'igc-mobile-pwa-v9';
+const CACHE_NAME = 'igc-mobile-pwa-v10';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,7 +12,11 @@ const APP_SHELL = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) => Promise.all(
+        APP_SHELL.map((u) => fetch(new Request(u, { cache: 'reload' })).then((res) => {
+          if (res && res.ok) return cache.put(u, res);
+        }).catch(() => {}))
+      ))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );
@@ -36,10 +40,10 @@ self.addEventListener('fetch', (event) => {
   // Nunca intercepta streams de vídeo, APIs externas ou domínios de terceiros
   if (url.origin !== self.location.origin) return;
 
-  // Navegação / HTML: network-first com fallback em cache
+  // Navegação / HTML: sempre busca versão nova da rede (sem ficar preso no cache HTTP do GitHub Pages)
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
