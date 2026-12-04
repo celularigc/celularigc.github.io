@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 
 <head>
+  <script type="module" crossorigin src="./assets/polyfills-AMafWonb.js"></script>
+
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta name="robots" content="noindex" />
@@ -21,54 +23,427 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="icon" type="image/x-icon" href="./assets/logo-a3EQaSm4.ico" />
+
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;600;700&family=Poppins:wght@500;600;700&family=Noto+Sans+JP:wght@400;600;700&display=swap" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>IGC M Spark P2P</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+  <!-- Ponte Web para Tela Cheia / Orientação e bloqueio do player nativo vertical do iOS -->
+  <script>
+    (function () {
+      // Garante que Canais e Filmes usem sempre o webplayer customizado (sem abrir o player nativo do iPhone)
+      try {
+        if (typeof HTMLVideoElement !== 'undefined') {
+          HTMLVideoElement.prototype.webkitEnterFullscreen = function () {};
+          HTMLVideoElement.prototype.webkitEnterFullScreen = function () {};
+        }
+      } catch (e) {}
 
-    html, body {
+      function tryLockLandscape() {
+        try {
+          if (screen.orientation && typeof screen.orientation.lock === 'function') {
+            screen.orientation.lock('landscape').catch(function () {});
+          }
+        } catch (e) {}
+      }
+
+      if (!window.Spark) {
+        window.Spark = {
+          setOrientation: function (mode) {
+            try {
+              var doc = document;
+              var el = doc.documentElement;
+              if (mode === 'landscape') {
+                var fs = doc.fullscreenElement || doc.webkitFullscreenElement;
+                if (!fs) {
+                  var req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+                  if (req) {
+                    var p = req.call(el);
+                    if (p && typeof p.then === 'function') {
+                      p.then(tryLockLandscape).catch(function () {});
+                    }
+                  }
+                }
+                tryLockLandscape();
+              } else {
+                var activeFs = doc.fullscreenElement || doc.webkitFullscreenElement;
+                if (activeFs) {
+                  var ex = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+                  if (ex) {
+                    var px = ex.call(doc);
+                    if (px && typeof px.catch === 'function') px.catch(function () {});
+                  }
+                }
+                try {
+                  if (screen.orientation && typeof screen.orientation.unlock === 'function') {
+                    screen.orientation.unlock();
+                  }
+                } catch (e) {}
+              }
+            } catch (e) {}
+          },
+          exitApp: function () {
+            try { window.history.back(); } catch (e) {}
+          }
+        };
+      }
+
+      if (!window.Android) {
+        window.Android = {
+          exitApp: function () {
+            try { window.history.back(); } catch (e) {}
+          }
+        };
+      }
+
+      window.addEventListener('unhandledrejection', function (e) {
+        if (e && e.reason && (e.reason.name === 'AbortError' || e.reason.name === 'NotAllowedError')) {
+          e.preventDefault();
+        }
+      });
+    })();
+  </script>
+
+  <script type="module" crossorigin src="./assets/index-DxbQVtdE.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/react-0DS0BYP9.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DLruz_77.css">
+
+  <style id="igc-mobile-fixes">
+    html, body, #root {
       width: 100%;
       height: 100%;
-      min-height: 100vh;
-      height: 100lvh;
       margin: 0;
       padding: 0;
-      background: #000;
-      overflow: hidden;
+      background-color: #000;
       overscroll-behavior: none;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, 'Roboto', Arial, sans-serif;
     }
 
-    /* Container ocupa 100% da tela sem faixas pretas nas bordas */
-    #igc-stage-wrap {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      height: 100lvh;
-      background: #000;
-      overflow: hidden;
+    /* Rolagem suave nativa no Safari e Chrome */
+    .tv-login,
+    .home-container,
+    .series-page,
+    .series-body-scroll,
+    .mv-page,
+    .category-list-container,
+    .channel-list-wrapper,
+    .movies-grid-container,
+    .settings-page,
+    .de-page,
+    .s-sections,
+    .streaming-row {
+      -webkit-overflow-scrolling: touch;
     }
 
-    #igc-stage {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      background: #000;
-      display: block;
+    /* Corrige botão Voltar (appbar) que ficava atrás do player / rounded-mask no Live TV */
+    .appbar {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 80 !important;
+      padding-top: max(6px, env(safe-area-inset-top, 0px)) !important;
+      padding-left: max(12px, env(safe-area-inset-left, 0px)) !important;
+      padding-right: max(12px, env(safe-area-inset-right, 0px)) !important;
+      background: rgba(8, 10, 16, 0.94) !important;
     }
 
-    /* Botão discreto e Banner de Instalação PWA */
+    .appbar__back {
+      position: relative !important;
+      z-index: 82 !important;
+      min-width: 44px !important;
+      min-height: 44px !important;
+      touch-action: manipulation !important;
+      cursor: pointer !important;
+    }
+
+    /* Impede controles ocultos da Live TV de capturarem toque invisível */
+    .plob-overlay.hide,
+    .plob-overlay.hide * {
+      pointer-events: none !important;
+    }
+
+    /* Garante logos das plataformas visíveis e sem bloqueio de toque pelas setas no celular */
+    img[data-fade],
+    .streaming-card img,
+    .streaming-row-wrap,
+    .streaming-card {
+      opacity: 1 !important;
+      filter: none !important;
+      transform: none !important;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .streaming-arrow,
+      .cw-arrow,
+      .scv-arrow,
+      .t10h-arrow,
+      .se-arrow,
+      .ep-arrow {
+        display: none !important;
+      }
+    }
+
+    /* Player de vídeo inline sem blackbars inesperadas */
+    .live-player-container.fullscreen-mode,
+    .live-player-container.fullscreen-mode .video-wrapper-16x9-live,
+    .live-player-container.fullscreen-mode .rounded-video-wrapper,
+    .live-player-container.fullscreen-mode .live-video-player {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+      aspect-ratio: auto !important;
+    }
+
+    /* =====================================================================
+       VISÃO VERTICAL (PORTRAIT) — iPhone Safari & Android em pé
+       ===================================================================== */
+    @media (max-width: 767px) and (orientation: portrait) {
+      .navigation-menu {
+        padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+        height: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+        z-index: 75 !important;
+      }
+
+      .home-wrapper {
+        padding-left: 0 !important;
+        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      .streaming-card {
+        width: 112px !important;
+        --stream-card-w: 112px !important;
+      }
+
+      /* Live TV / Catálogo vertical sem corte */
+      .main-layout {
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+      }
+
+      .main-layout > .d-flex.flex-grow-1 {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        height: 100% !important;
+        overflow: hidden !important;
+      }
+
+      .player-placeholder {
+        height: 220px !important;
+        min-height: 195px !important;
+        max-height: 36vh !important;
+      }
+
+      .main-layout > .d-flex.flex-grow-1 > .category-list-container {
+        height: calc(100% - 220px) !important;
+        min-height: 0 !important;
+      }
+
+      .main-layout > .d-flex.flex-grow-1 > .channel-list-wrapper {
+        height: calc(100% - 220px) !important;
+        min-height: 0 !important;
+      }
+
+      .main-layout > .d-flex.flex-grow-1:not(:has(.player-placeholder)) > .category-list-container,
+      .main-layout > .d-flex.flex-grow-1:not(:has(.player-placeholder)) > .movies-grid-container {
+        height: 100% !important;
+        min-height: 0 !important;
+      }
+
+      /* Detalhes de Séries no modo vertical */
+      .series-page {
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow-y: auto !important;
+        padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      .series-hero-logo {
+        width: 180px !important;
+        max-width: 70vw !important;
+      }
+
+      .series-hero-title {
+        white-space: normal !important;
+        font-size: 1.55rem !important;
+      }
+
+      .series-hero-plot {
+        width: 100% !important;
+      }
+
+      .series-body,
+      .series-body-scroll {
+        padding: 10px 14px 24px !important;
+        overflow: visible !important;
+      }
+
+      .series-controls-and-episodes {
+        flex-direction: column !important;
+      }
+
+      .series-actions {
+        width: 100% !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        padding: 10px !important;
+        margin-bottom: 12px !important;
+        box-sizing: border-box !important;
+      }
+
+      .series-actions .series-act-btn {
+        width: auto !important;
+        flex: 1 1 auto !important;
+        min-width: 120px !important;
+        height: auto !important;
+        min-height: 44px !important;
+        margin-bottom: 0 !important;
+        padding: 8px 14px !important;
+        border-radius: 10px !important;
+        font-size: 0.95rem !important;
+      }
+
+      .series-actions .series-act-btn.fav-btn {
+        flex: 0 0 auto !important;
+        min-width: 52px !important;
+      }
+
+      .series-right {
+        width: 100% !important;
+        margin-left: 0 !important;
+      }
+
+      .season-tab {
+        padding: 8px 14px !important;
+        font-size: 0.9rem !important;
+      }
+
+      .ep-card {
+        width: 165px !important;
+        margin-right: 10px !important;
+        border-radius: 8px !important;
+      }
+
+      /* Detalhes de Filmes no modo vertical */
+      .mv-page {
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow-y: auto !important;
+        padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      .mv-hero {
+        min-height: auto !important;
+      }
+
+      .mv-hero:before,
+      .mv-hero-overlay {
+        left: 0 !important;
+      }
+
+      .mv-hero-content {
+        padding: 12px 14px !important;
+      }
+
+      .mv-detail-grid {
+        flex-direction: column !important;
+        align-items: stretch !important;
+      }
+
+      .mv-left {
+        width: 150px !important;
+        max-width: 45vw !important;
+        min-width: 120px !important;
+        margin: 0 auto 12px !important;
+        padding: 0 !important;
+      }
+
+      .mv-hero-logo {
+        width: 180px !important;
+        max-width: 70vw !important;
+      }
+
+      .mv-hero-title {
+        white-space: normal !important;
+        font-size: 1.55rem !important;
+        margin: 8px 0 !important;
+      }
+
+      .mv-actions-row {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        margin: 10px 0 !important;
+      }
+
+      .mv-actions-row > * {
+        margin-right: 0 !important;
+      }
+
+      .mv-btn {
+        padding: 10px 16px !important;
+        min-height: 44px !important;
+        border-radius: 10px !important;
+        border-width: 2px !important;
+      }
+
+      .mv-hero-plot {
+        max-width: 100% !important;
+        padding: 12px !important;
+        border-radius: 8px !important;
+      }
+
+      /* Busca vertical */
+      .s-container {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+      }
+    }
+
+    /* =====================================================================
+       VISÃO HORIZONTAL (LANDSCAPE) — Celular deitado / PWA Android
+       ===================================================================== */
+    @media (max-height: 520px) and (orientation: landscape) {
+      .tv-login {
+        height: 100%;
+        overflow-y: auto !important;
+      }
+
+      .tv-wrapper {
+        min-height: 100%;
+        padding: 10px 16px !important;
+      }
+
+      .tv-card {
+        padding: 14px 16px !important;
+      }
+
+      .tv-logo {
+        width: 64px !important;
+        margin-bottom: 6px !important;
+      }
+
+      .series-hero {
+        min-height: 36vh !important;
+      }
+
+      .series-act-btn {
+        width: auto !important;
+        min-width: 120px !important;
+        padding: 6px 14px !important;
+      }
+
+      .ep-card {
+        width: 175px !important;
+      }
+    }
+
+    /* Botão discreto e Banner de Instalação PWA (Chrome + Safari) */
     #igc-install-fab {
       position: fixed;
       top: calc(10px + env(safe-area-inset-top, 0px));
@@ -82,6 +457,7 @@
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: rgba(14, 18, 28, 0.92);
       color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Roboto', Arial, sans-serif;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -104,6 +480,7 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 16px 42px rgba(0, 0, 0, 0.72);
       color: #f4f6fb;
+      font-family: -apple-system, BlinkMacSystemFont, 'Roboto', Arial, sans-serif;
       display: none;
       flex-direction: column;
       gap: 12px;
@@ -239,12 +616,13 @@
       color: #60a5fa;
     }
   </style>
+
+  <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();if(location.protocol!="file:"){window.__vite_is_modern_browser=true}</script>
+  <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
 </head>
 
 <body>
-  <div id="igc-stage-wrap">
-    <iframe id="igc-stage" src="./app.html" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-  </div>
+  <div id="root"></div>
 
   <!-- Botão discreto e Banner de Instalação PWA (Chrome Android + Safari iOS) -->
   <button id="igc-install-fab" type="button" aria-label="Instalar App">
@@ -272,101 +650,6 @@
 
   <script>
     (function () {
-      var wrap = document.getElementById('igc-stage-wrap');
-      var stage = document.getElementById('igc-stage');
-      var lastPortraitW = 0;
-      var lastPortraitH = 0;
-
-      function isMobileDevice() {
-        var ua = navigator.userAgent || '';
-        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua) ||
-               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
-               (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-      }
-
-      function isInputFocusedInStage() {
-        try {
-          var doc = stage && stage.contentDocument;
-          var active = doc && doc.activeElement;
-          return !!(active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT'));
-        } catch (e) {
-          return false;
-        }
-      }
-
-      function isStandaloneMode() {
-        return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
-               (window.navigator && window.navigator.standalone === true);
-      }
-
-      // Mantém o app sempre fixo na horizontal (nativo quando em paisagem; girado -90° no iframe se o aparelho estiver travado na vertical)
-      function syncStage() {
-        if (!wrap || !stage) return;
-        var rect = wrap.getBoundingClientRect();
-        var w = Math.round(Math.max(rect.width || 0, window.innerWidth || 0));
-        var h = Math.round(Math.max(rect.height || 0, window.innerHeight || 0));
-        if (h > w && isStandaloneMode() && window.screen && window.screen.height) {
-          var scrMax = Math.max(window.screen.height || 0, window.screen.width || 0);
-          var scrMin = Math.min(window.screen.height || 0, window.screen.width || 0);
-          if (scrMax > h) h = scrMax;
-          if (scrMin > w) w = scrMin;
-        }
-
-        if (isMobileDevice() && h > w) {
-          window.__IGC_ROTATED__ = true;
-          // Evita achatar o layout quando o teclado virtual do celular sobe no modo retrato
-          if (isInputFocusedInStage() && lastPortraitW > 0 && Math.abs(w - lastPortraitW) < 20 && h < lastPortraitH - 100) {
-            w = lastPortraitW;
-            h = lastPortraitH;
-          } else {
-            lastPortraitW = w;
-            lastPortraitH = h;
-          }
-          wrap.style.width = w + 'px';
-          wrap.style.height = h + 'px';
-          stage.style.width = h + 'px';
-          stage.style.height = w + 'px';
-          stage.style.top = '50%';
-          stage.style.left = '50%';
-          stage.style.transformOrigin = 'center center';
-          stage.style.transform = 'translate(-50%, -50%) rotate(-90deg)';
-        } else {
-          window.__IGC_ROTATED__ = false;
-          lastPortraitW = 0;
-          lastPortraitH = 0;
-          wrap.style.width = '100%';
-          wrap.style.height = '100%';
-          stage.style.width = '100%';
-          stage.style.height = '100%';
-          stage.style.top = '0';
-          stage.style.left = '0';
-          stage.style.transform = 'none';
-        }
-      }
-
-      syncStage();
-      window.addEventListener('resize', syncStage);
-      window.addEventListener('orientationchange', function () {
-        setTimeout(syncStage, 80);
-        setTimeout(syncStage, 300);
-      });
-      if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', syncStage);
-      }
-
-      // Tenta travar paisagem nativa no Android quando já estiver em tela cheia / PWA
-      function tryNativeLandscapeLock() {
-        try {
-          if (screen.orientation && typeof screen.orientation.lock === 'function') {
-            screen.orientation.lock('landscape').catch(function () {});
-          }
-        } catch (e) {}
-      }
-      if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) {
-        tryNativeLandscapeLock();
-      }
-
-      // Registro do Service Worker (obrigatório para instalação PWA no Chrome/Edge)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
         window.addEventListener('load', function () {
           navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
@@ -413,18 +696,13 @@
         try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
       }
 
-      function isPlayerActive() {
-        try {
-          var doc = stage && stage.contentDocument;
-          return !!(doc && doc.querySelector('.player-container, .live-player-container.fullscreen-mode, .sov-wrapper'));
-        } catch (e) {
-          return false;
-        }
+      function isPlayerOrAppBarBusy() {
+        return !!document.querySelector('.player-container, .live-player-container.fullscreen-mode, .sov-wrapper, .appbar');
       }
 
       function updateFabVisibility() {
         if (!fab) return;
-        if (isStandalone() || (banner && banner.classList.contains('is-visible')) || isPlayerActive()) {
+        if (isStandalone() || (banner && banner.classList.contains('is-visible')) || isPlayerOrAppBarBusy()) {
           fab.style.display = 'none';
         } else {
           fab.style.display = 'inline-flex';
@@ -457,7 +735,7 @@
         }
 
         if (deferredPrompt) {
-          subEl.textContent = 'Instale o IGC Media no seu celular para abrir na horizontal e em tela cheia.';
+          subEl.textContent = 'Instale o IGC Media no seu celular para abrir rápido e em tela cheia.';
           stepsEl.style.display = 'none';
           goBtn.style.display = 'inline-flex';
           laterBtn.textContent = 'Agora não';
@@ -474,7 +752,7 @@
 
       function showBanner(force) {
         if (isStandalone() || !banner) return;
-        if (!force && (isDismissedRecently() || isPlayerActive())) {
+        if (!force && (isDismissedRecently() || isPlayerOrAppBarBusy())) {
           updateFabVisibility();
           return;
         }
@@ -494,7 +772,7 @@
         deferredPrompt = e;
         if (banner && banner.classList.contains('is-visible')) {
           renderInstructions();
-        } else if (!isStandalone() && !isDismissedRecently() && !isPlayerActive()) {
+        } else if (!isStandalone() && !isDismissedRecently() && !isPlayerOrAppBarBusy()) {
           showBanner(false);
         } else {
           updateFabVisibility();
@@ -535,7 +813,7 @@
 
       if (!isStandalone()) {
         setTimeout(function () {
-          if (!isDismissedRecently() && !isPlayerActive()) {
+          if (!isDismissedRecently() && !isPlayerOrAppBarBusy()) {
             showBanner(false);
           } else {
             updateFabVisibility();
@@ -545,6 +823,10 @@
       }
     })();
   </script>
+
+  <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
+  <script nomodule crossorigin id="vite-legacy-polyfill" src="./assets/polyfills-legacy-CIXnCYQa.js"></script>
+  <script nomodule crossorigin id="vite-legacy-entry" data-src="./assets/index-legacy-0NG32boB.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
 </body>
 
 </html>

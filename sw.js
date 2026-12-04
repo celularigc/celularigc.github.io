@@ -1,8 +1,7 @@
-const CACHE_NAME = 'igc-mobile-pwa-v6';
+const CACHE_NAME = 'igc-mobile-pwa-v7';
 const APP_SHELL = [
   './',
   './index.html',
-  './app.html',
   './manifest.json',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
