@@ -32,6 +32,8 @@
     html, body {
       width: 100%;
       height: 100%;
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
       margin: 0;
       padding: 0;
       background: #000;
@@ -48,6 +50,10 @@
       right: 0;
       bottom: 0;
       left: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      min-height: -webkit-fill-available;
       background: #000;
       overflow: hidden;
     }
@@ -293,8 +299,14 @@
       function syncStage() {
         if (!wrap || !stage) return;
         var rect = wrap.getBoundingClientRect();
-        var w = Math.round(rect.width || window.innerWidth);
-        var h = Math.round(rect.height || window.innerHeight);
+        var w = Math.round(Math.max(rect.width || 0, window.innerWidth || 0));
+        var h = Math.round(Math.max(rect.height || 0, window.innerHeight || 0));
+        if (h > w && window.navigator && window.navigator.standalone === true && window.screen && window.screen.height) {
+          var scrMax = Math.max(window.screen.height || 0, window.screen.width || 0);
+          var scrMin = Math.min(window.screen.height || 0, window.screen.width || 0);
+          if (scrMax > h) h = scrMax;
+          if (scrMin > w) w = scrMin;
+        }
 
         if (isMobileDevice() && h > w) {
           // Evita achatar o layout quando o teclado virtual do celular sobe no modo retrato

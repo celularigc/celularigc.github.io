@@ -22,6 +22,14 @@
   <!-- Ponte Web para controles de Tela Cheia / Orientação do APK no Chrome e Safari -->
   <script>
     (function () {
+      // Impede que o Safari iOS abra o player nativo vertical (Canais / Filmes) fora do webplayer horizontal
+      try {
+        if (typeof HTMLVideoElement !== 'undefined') {
+          HTMLVideoElement.prototype.webkitEnterFullscreen = function () {};
+          HTMLVideoElement.prototype.webkitEnterFullScreen = function () {};
+        }
+      } catch (e) {}
+
       function getHostDoc() {
         try {
           if (window.top && window.top.document) return window.top.document;
@@ -130,16 +138,17 @@
     .video-wrapper-16x9 video,
     .live-player-container.fullscreen-mode,
     .live-player-container.fullscreen-mode .video-wrapper-16x9-live,
-    .live-player-container.fullscreen-mode .rounded-video-wrapper {
+    .live-player-container.fullscreen-mode .rounded-video-wrapper,
+    .live-player-container.fullscreen-mode .live-video-player,
+    .live-player-container.fullscreen-mode video {
       width: 100% !important;
       height: 100% !important;
       max-width: none !important;
       max-height: none !important;
+      aspect-ratio: auto !important;
     }
 
-    .live-player-container.fullscreen-mode .video-wrapper-16x9-live > video {
-      width: 100% !important;
-      height: 100% !important;
+    .live-player-container.fullscreen-mode video {
       object-fit: fill !important;
     }
 
