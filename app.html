@@ -54,11 +54,6 @@
                     if (p && typeof p.then === 'function') {
                       p.then(function () { tryLockLandscape(hostWin); }).catch(function () {});
                     }
-                  } else {
-                    var vid = document.querySelector('.player-container video, .live-player-container video, video');
-                    if (vid && typeof vid.webkitEnterFullscreen === 'function') {
-                      try { vid.webkitEnterFullscreen(); } catch (e) {}
-                    }
                   }
                 }
                 tryLockLandscape(hostWin);
@@ -126,6 +121,36 @@
     .de-page,
     .s-sections {
       -webkit-overflow-scrolling: touch;
+    }
+
+    /* Modo fill em tela cheia no player (sem blackbars laterais em telas ultrawide de celular) */
+    .player-container,
+    .video-wrapper-16x9,
+    .video-wrapper-16x9 > div,
+    .video-wrapper-16x9 video,
+    .live-player-container.fullscreen-mode,
+    .live-player-container.fullscreen-mode .video-wrapper-16x9-live,
+    .live-player-container.fullscreen-mode .rounded-video-wrapper {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+    }
+
+    .live-player-container.fullscreen-mode .video-wrapper-16x9-live > video {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: fill !important;
+    }
+
+    /* Garante que logos das plataformas e capas não fiquem invisíveis no Safari */
+    img[data-fade],
+    .streaming-card img,
+    .streaming-row-wrap,
+    .streaming-card {
+      opacity: 1 !important;
+      filter: none !important;
+      transform: none !important;
     }
 
     /* Garante leitura confortável em telas horizontais compactas de celular */

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'igc-mobile-pwa-v2';
+const CACHE_NAME = 'igc-mobile-pwa-v4';
 const APP_SHELL = [
   './',
   './index.html',
