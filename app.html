@@ -163,7 +163,11 @@
     }
 
     /* Garante leitura confortável em telas horizontais compactas de celular */
-    @media (max-height: 460px) and (orientation: landscape) {
+    @media (max-height: 520px) and (orientation: landscape) {
+      #root {
+        width: 100%;
+        height: 100%;
+      }
       .tv-login {
         height: 100%;
         overflow-y: auto !important;
@@ -181,6 +185,43 @@
       }
       .series-hero {
         min-height: 36vh !important;
+      }
+      /* Busca horizontal lado a lado com teclado virtual horizontal em iPhone travado na vertical */
+      .s-container {
+        flex-direction: row !important;
+        padding: 8px 12px !important;
+      }
+      .s-left {
+        width: 268px !important;
+        flex: 0 0 268px !important;
+        padding-right: 12px !important;
+        margin-bottom: 0 !important;
+        overflow-y: auto !important;
+      }
+      .s-querybox {
+        min-height: 38px !important;
+        padding: 4px 10px !important;
+        margin-bottom: 6px !important;
+      }
+      .s-kbd {
+        padding: 2px 0 !important;
+        max-height: none !important;
+      }
+      .s-kbd-grid {
+        margin-bottom: 4px !important;
+      }
+      .s-kbd-grid .s-key {
+        height: 31px !important;
+        font-size: 0.9rem !important;
+      }
+      .s-kbd-actions {
+        margin-top: 4px !important;
+      }
+      .s-kbd-actions .s-key {
+        height: 32px !important;
+      }
+      .s-row {
+        --cols: 4 !important;
       }
     }
   </style>
