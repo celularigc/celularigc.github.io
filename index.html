@@ -183,7 +183,63 @@
       }
     }
 
-    /* Player de vídeo inline sem blackbars inesperadas */
+    /* Player de vídeo inline centralizado (corrige bug de position:relative + translate(-50%,-50%) que cortava o vídeo para cima) */
+    .player-container {
+      position: fixed !important;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      background: #000 !important;
+      overflow: hidden !important;
+    }
+
+    .video-wrapper-16x9 {
+      position: absolute !important;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      transform: none !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .video-wrapper-16x9 > div {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .video-wrapper-16x9 .video-js {
+      width: 100% !important;
+      height: 100% !important;
+      position: relative !important;
+    }
+
+    .video-wrapper-16x9 video,
+    .video-js .vjs-tech {
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
+      transform: none !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+    }
+
     .live-player-container.fullscreen-mode,
     .live-player-container.fullscreen-mode .video-wrapper-16x9-live,
     .live-player-container.fullscreen-mode .rounded-video-wrapper,
@@ -193,6 +249,68 @@
       max-width: none !important;
       max-height: none !important;
       aspect-ratio: auto !important;
+    }
+
+    /* Garante tela de Login sempre vertical quando o aparelho estiver em pé (qualquer largura) */
+    @media (orientation: portrait) {
+      .tv-login {
+        overflow-y: auto !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+      }
+
+      .tv-wrapper {
+        flex-direction: column-reverse !important;
+        justify-content: center !important;
+        align-items: center !important;
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      .tv-right {
+        flex: 0 0 auto !important;
+        min-height: auto !important;
+        width: 100% !important;
+        padding: 8px 0 16px !important;
+      }
+
+      .tv-card {
+        width: 100% !important;
+        max-width: 420px !important;
+        padding: 20px 16px 24px !important;
+        border-radius: 16px !important;
+      }
+
+      .tv-left {
+        flex: 0 0 auto !important;
+        min-height: auto !important;
+        width: 100% !important;
+        padding: 12px 0 !important;
+      }
+
+      .tv-left-inner {
+        padding: 0 6px !important;
+        text-align: center !important;
+      }
+
+      .tv-logo {
+        width: 88px !important;
+        max-width: 35vw !important;
+        margin-bottom: 12px !important;
+      }
+
+      .tv-btn, .tv-demo-btn {
+        width: 100% !important;
+      }
+
+      .tv-footer {
+        position: static !important;
+        padding: 10px 16px !important;
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+      }
     }
 
     /* =====================================================================
@@ -651,8 +769,18 @@
   <script>
     (function () {
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        var hadSwController = !!navigator.serviceWorker.controller;
+        var swReloaded = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (hadSwController && !swReloaded) {
+            swReloaded = true;
+            window.location.reload();
+          }
+        });
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (reg) {
+            if (reg && typeof reg.update === 'function') reg.update().catch(function () {});
+          }).catch(function () {});
         });
       }
 
