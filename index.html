@@ -2,16 +2,14 @@
 <html lang="pt-BR">
 
 <head>
-  <script type="module" crossorigin src="./assets/polyfills-AMafWonb.js"></script>
-
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-  <meta name="robots" content="noindex">
-  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Cache-Control" content="no-cache">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="-1">
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Cache-Control" content="no-cache" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="-1" />
 
   <!-- PWA: Chrome (Android) e Safari (iPhone/iPad) -->
   <meta name="theme-color" content="#000000" />
@@ -23,115 +21,62 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="icon" type="image/x-icon" href="./assets/logo-a3EQaSm4.ico" />
-
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;600;700&family=Poppins:wght@500;600;700&family=Noto+Sans+JP:wght@400;600;700&display=swap" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>IGC M Spark P2P</title>
 
-  <!-- Ponte Web para controles de Tela Cheia / Orientação do APK no Chrome e Safari -->
-  <script>
-    (function () {
-      if (!window.Spark) {
-        window.Spark = {
-          setOrientation: function (mode) {
-            try {
-              var doc = document;
-              var el = doc.documentElement;
-              if (mode === 'landscape') {
-                var fs = doc.fullscreenElement || doc.webkitFullscreenElement;
-                if (!fs) {
-                  var req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
-                  if (req) {
-                    var p = req.call(el);
-                    if (p && typeof p.catch === 'function') p.catch(function () {});
-                  } else {
-                    // Fallback nativo do Safari no iPhone para vídeos em tela cheia
-                    var vid = doc.querySelector('.player-container video, .live-player-container video, video');
-                    if (vid && typeof vid.webkitEnterFullscreen === 'function') {
-                      try { vid.webkitEnterFullscreen(); } catch (e) {}
-                    }
-                  }
-                }
-                if (screen.orientation && typeof screen.orientation.lock === 'function') {
-                  screen.orientation.lock('landscape').catch(function () {});
-                }
-              } else {
-                var activeFs = doc.fullscreenElement || doc.webkitFullscreenElement;
-                if (activeFs) {
-                  var ex = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
-                  if (ex) {
-                    var px = ex.call(doc);
-                    if (px && typeof px.catch === 'function') px.catch(function () {});
-                  }
-                }
-                if (screen.orientation && typeof screen.orientation.unlock === 'function') {
-                  try { screen.orientation.unlock(); } catch (e) {}
-                }
-              }
-            } catch (e) {}
-          },
-          exitApp: function () {
-            try { window.history.back(); } catch (e) {}
-          }
-        };
-      }
-      if (!window.Android) {
-        window.Android = {
-          exitApp: function () {
-            try { window.history.back(); } catch (e) {}
-          }
-        };
-      }
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-      window.addEventListener('unhandledrejection', function (e) {
-        if (e && e.reason && (e.reason.name === 'AbortError' || e.reason.name === 'NotAllowedError')) {
-          e.preventDefault();
-        }
-      });
-    })();
-  </script>
-
-  <script type="module" crossorigin src="./assets/index-DxbQVtdE.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/react-0DS0BYP9.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DLruz_77.css">
-
-  <style id="igc-pwa-styles">
     html, body {
-      background-color: #000;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #000;
+      overflow: hidden;
       overscroll-behavior: none;
       -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, 'Roboto', Arial, sans-serif;
     }
 
-    @media (max-width: 640px) {
-      .navigation-menu {
-        padding-bottom: env(safe-area-inset-bottom, 0px) !important;
-        height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
-      }
-      .home-wrapper {
-        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
-      }
+    /* Container respeita o notch / barra inferior do iPhone antes da rotação do stage */
+    #igc-stage-wrap {
+      position: fixed;
+      top: env(safe-area-inset-top, 0px);
+      right: env(safe-area-inset-right, 0px);
+      bottom: env(safe-area-inset-bottom, 0px);
+      left: env(safe-area-inset-left, 0px);
+      background: #000;
+      overflow: hidden;
     }
 
-    .appbar {
-      padding-top: max(6px, env(safe-area-inset-top, 0px)) !important;
+    #igc-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+      display: block;
     }
 
-    /* Botão flutuante discreto para reabrir guia de instalação */
+    /* Botão discreto e Banner de Instalação PWA */
     #igc-install-fab {
       position: fixed;
-      top: calc(12px + env(safe-area-inset-top, 0px));
-      right: 12px;
+      top: calc(10px + env(safe-area-inset-top, 0px));
+      right: calc(10px + env(safe-area-inset-right, 0px));
       z-index: 99990;
       display: none;
       align-items: center;
       gap: 7px;
       padding: 8px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       background: rgba(14, 18, 28, 0.92);
       color: #ffffff;
-      font-family: 'Roboto', Arial, sans-serif;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -140,7 +85,6 @@
       backdrop-filter: blur(8px);
     }
 
-    /* Banner inferior / modal de instalação PWA (Chrome + Safari) */
     #igc-install-banner {
       position: fixed;
       left: 12px;
@@ -155,7 +99,6 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 16px 42px rgba(0, 0, 0, 0.72);
       color: #f4f6fb;
-      font-family: 'Roboto', Arial, sans-serif;
       display: none;
       flex-direction: column;
       gap: 12px;
@@ -291,13 +234,12 @@
       color: #60a5fa;
     }
   </style>
-
-  <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();if(location.protocol!="file:"){window.__vite_is_modern_browser=true}</script>
-  <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="igc-stage-wrap">
+    <iframe id="igc-stage" src="./app.html" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
 
   <!-- Botão discreto e Banner de Instalação PWA (Chrome Android + Safari iOS) -->
   <button id="igc-install-fab" type="button" aria-label="Instalar App">
@@ -325,6 +267,83 @@
 
   <script>
     (function () {
+      var wrap = document.getElementById('igc-stage-wrap');
+      var stage = document.getElementById('igc-stage');
+      var lastPortraitW = 0;
+      var lastPortraitH = 0;
+
+      function isMobileDevice() {
+        var ua = navigator.userAgent || '';
+        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua) ||
+               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
+               (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      }
+
+      function isInputFocusedInStage() {
+        try {
+          var doc = stage && stage.contentDocument;
+          var active = doc && doc.activeElement;
+          return !!(active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT'));
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // Mantém o app sempre fixo na horizontal (nativo quando em paisagem; girado 90° no iframe se o aparelho estiver travado na vertical)
+      function syncStage() {
+        if (!wrap || !stage) return;
+        var rect = wrap.getBoundingClientRect();
+        var w = Math.round(rect.width || window.innerWidth);
+        var h = Math.round(rect.height || window.innerHeight);
+
+        if (isMobileDevice() && h > w) {
+          // Evita achatar o layout quando o teclado virtual do celular sobe no modo retrato
+          if (isInputFocusedInStage() && lastPortraitW > 0 && Math.abs(w - lastPortraitW) < 20 && h < lastPortraitH - 100) {
+            w = lastPortraitW;
+            h = lastPortraitH;
+          } else {
+            lastPortraitW = w;
+            lastPortraitH = h;
+          }
+          stage.style.width = h + 'px';
+          stage.style.height = w + 'px';
+          stage.style.top = '50%';
+          stage.style.left = '50%';
+          stage.style.transformOrigin = 'center center';
+          stage.style.transform = 'translate(-50%, -50%) rotate(90deg)';
+        } else {
+          lastPortraitW = 0;
+          lastPortraitH = 0;
+          stage.style.width = '100%';
+          stage.style.height = '100%';
+          stage.style.top = '0';
+          stage.style.left = '0';
+          stage.style.transform = 'none';
+        }
+      }
+
+      syncStage();
+      window.addEventListener('resize', syncStage);
+      window.addEventListener('orientationchange', function () {
+        setTimeout(syncStage, 80);
+        setTimeout(syncStage, 300);
+      });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncStage);
+      }
+
+      // Tenta travar paisagem nativa no Android quando já estiver em tela cheia / PWA
+      function tryNativeLandscapeLock() {
+        try {
+          if (screen.orientation && typeof screen.orientation.lock === 'function') {
+            screen.orientation.lock('landscape').catch(function () {});
+          }
+        } catch (e) {}
+      }
+      if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) {
+        tryNativeLandscapeLock();
+      }
+
       // Registro do Service Worker (obrigatório para instalação PWA no Chrome/Edge)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
         window.addEventListener('load', function () {
@@ -373,7 +392,12 @@
       }
 
       function isPlayerActive() {
-        return !!document.querySelector('.player-container, .live-player-container.fullscreen-mode, .sov-wrapper');
+        try {
+          var doc = stage && stage.contentDocument;
+          return !!(doc && doc.querySelector('.player-container, .live-player-container.fullscreen-mode, .sov-wrapper'));
+        } catch (e) {
+          return false;
+        }
       }
 
       function updateFabVisibility() {
@@ -411,7 +435,7 @@
         }
 
         if (deferredPrompt) {
-          subEl.textContent = 'Instale o IGC Media no seu celular para abrir rápido e em tela cheia.';
+          subEl.textContent = 'Instale o IGC Media no seu celular para abrir na horizontal e em tela cheia.';
           stepsEl.style.display = 'none';
           goBtn.style.display = 'inline-flex';
           laterBtn.textContent = 'Agora não';
@@ -499,10 +523,6 @@
       }
     })();
   </script>
-
-  <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
-  <script nomodule crossorigin id="vite-legacy-polyfill" src="./assets/polyfills-legacy-CIXnCYQa.js"></script>
-  <script nomodule crossorigin id="vite-legacy-entry" data-src="./assets/index-legacy-0NG32boB.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
 </body>
 
 </html>

@@ -1,7 +1,8 @@
-const CACHE_NAME = 'igc-mobile-pwa-v1';
+const CACHE_NAME = 'igc-mobile-pwa-v2';
 const APP_SHELL = [
   './',
   './index.html',
+  './app.html',
   './manifest.json',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
@@ -52,7 +53,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Assets locais (JS, CSS, imagens, ícones): stale-while-revalidate / cache-first
+  // Assets locais (JS, CSS, imagens, ícones): cache-first
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
@@ -66,4 +67,3 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
-
