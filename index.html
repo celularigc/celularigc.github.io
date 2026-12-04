@@ -328,12 +328,395 @@
         padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
       }
 
+      /* Topo do Hero abaixo da barra de status/notch + Rolando Agora legível no celular em pé */
+      .hero-wrapper {
+        padding-top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+        padding-bottom: 24px !important;
+        min-height: 240px !important;
+      }
+
+      .hero-content {
+        transform: none !important;
+        padding: 8px 16px 12px !important;
+        max-width: 100% !important;
+      }
+
+      .hero-title {
+        white-space: normal !important;
+        max-width: 100% !important;
+        font-size: 1.3rem !important;
+        line-height: 1.2 !important;
+      }
+
+      .hero-plot {
+        max-width: 100% !important;
+        margin: 6px 0 12px !important;
+        height: auto !important;
+      }
+
+      .hero-dots {
+        bottom: 6px !important;
+      }
+
+      .hero-dot {
+        width: 7px !important;
+        height: 7px !important;
+        margin-right: 6px !important;
+      }
+
       .streaming-card {
         width: 112px !important;
         --stream-card-w: 112px !important;
       }
 
-      /* Live TV / Catálogo vertical sem corte */
+      .lm-wrap {
+        --lm-gap: 10px !important;
+        --lm-card-w: 220px !important;
+        --lm-card-h: 96px !important;
+        --lm-label-h: 24px !important;
+        margin: 8px 0 14px !important;
+      }
+
+      .lm-row {
+        padding: 8px 14px !important;
+        margin-left: 0 !important;
+      }
+
+      .lm-toplabel {
+        font-size: 0.78rem !important;
+      }
+
+      .lm-league-logo {
+        width: 22px !important;
+        height: 22px !important;
+        top: 3px !important;
+      }
+
+      .lm-logo {
+        width: 34px !important;
+        height: 34px !important;
+        max-height: 40px !important;
+      }
+
+      .lm-team-tag {
+        font-size: 0.7rem !important;
+        padding: 2px 6px !important;
+        border-radius: 5px !important;
+        margin-top: 3px !important;
+      }
+
+      .lm-score {
+        font-size: 1.05rem !important;
+        padding: 3px 8px !important;
+        border-radius: 6px !important;
+      }
+
+      .lm-time {
+        font-size: 0.7rem !important;
+        padding: 2px 7px !important;
+        margin-top: 4px !important;
+      }
+
+      /* Página de Streaming (Netflix, Prime, Disney, etc.) no modo vertical */
+      .main-layout:has(> .snav) {
+        flex-direction: column !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        overflow: hidden !important;
+      }
+
+      .snav {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        bottom: auto !important;
+        width: 100% !important;
+        height: calc(52px + env(safe-area-inset-top, 0px)) !important;
+        padding: env(safe-area-inset-top, 0px) 12px 6px !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        border-radius: 0 !important;
+        border-right: 0 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+        background: rgba(11, 12, 16, 0.96) !important;
+        flex: 0 0 auto !important;
+        z-index: 30 !important;
+      }
+
+      .snav-logo {
+        width: auto !important;
+        height: 34px !important;
+        padding: 0 !important;
+      }
+
+      .snav-logo img {
+        max-height: 28px !important;
+        width: auto !important;
+      }
+
+      .snav-spacer {
+        display: none !important;
+      }
+
+      .snav-actions {
+        flex-direction: row !important;
+        width: auto !important;
+        gap: 8px !important;
+        align-items: center !important;
+      }
+
+      .snav-item {
+        width: 40px !important;
+        height: 40px !important;
+        margin-top: 0 !important;
+        border-radius: 10px !important;
+      }
+
+      .snav-icon {
+        width: 22px !important;
+        height: 22px !important;
+        font-size: 22px !important;
+      }
+
+      .sc-container {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        height: auto !important;
+        width: 100% !important;
+        padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      .sc-wrap {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+
+      .t10h-wrapper {
+        --t10h-height: 220px !important;
+        --t10h-card-w: 112px !important;
+        --t10h-num-fs-1d: 2.5rem !important;
+        --t10h-num-fs-2d: 2.1rem !important;
+        --t10h-stroke-5: 2px !important;
+        --t10h-pad-10: 6px !important;
+        --t10h-pad-12: 8px !important;
+        --t10h-pad-18: 12px !important;
+        --t10h-pad-28: 18px !important;
+      }
+
+      .t10h-bg {
+        width: 100% !important;
+        opacity: 0.45 !important;
+      }
+
+      .t10h-logo-overlay {
+        display: none !important;
+      }
+
+      .t10h-content {
+        max-width: 100% !important;
+        margin-top: 0 !important;
+        padding: 12px 14px !important;
+        justify-content: flex-end !important;
+      }
+
+      .t10h-title {
+        white-space: normal !important;
+        font-size: 1.35rem !important;
+        line-height: 1.15 !important;
+      }
+
+      .t10h-meta-item {
+        font-size: 0.85rem !important;
+        margin-right: 10px !important;
+      }
+
+      .t10h-rail {
+        margin-top: 4px !important;
+        padding-left: 10px !important;
+      }
+
+      .t10h-row-viewport {
+        margin-left: 0 !important;
+        padding-left: 6px !important;
+      }
+
+      .t10h-item {
+        padding-left: 22px !important;
+        margin-right: 14px !important;
+      }
+
+      .t10h-num {
+        left: -4px !important;
+        bottom: 2px !important;
+      }
+
+      .scv-section {
+        padding: 8px 0 !important;
+      }
+
+      .scv-head {
+        font-size: 1.05rem !important;
+        margin-left: 12px !important;
+        margin-bottom: 6px !important;
+      }
+
+      .scv-row-wrap {
+        padding-left: 0 !important;
+        margin-bottom: 6px !important;
+      }
+
+      .scv-row {
+        --scv-gap: 10px !important;
+        --scv-gutter: 12px !important;
+        padding: 4px 12px !important;
+      }
+
+      .scv-card {
+        border-radius: 8px !important;
+        border-width: 2px !important;
+      }
+
+      .scv-card-land {
+        width: 175px !important;
+      }
+
+      .scv-badge {
+        font-size: 0.68rem !important;
+        padding: 2px 6px !important;
+        top: 5px !important;
+        left: 5px !important;
+        border-radius: 4px !important;
+      }
+
+      .scv-rate {
+        top: 4px !important;
+        right: 4px !important;
+        transform: scale(0.75) !important;
+        transform-origin: top right !important;
+      }
+
+      .scv-title-fallback {
+        font-size: 0.78rem !important;
+        left: 6px !important;
+        right: 6px !important;
+        bottom: 6px !important;
+      }
+
+      .scv-img-logo {
+        bottom: 6px !important;
+        max-width: 72% !important;
+        max-height: 44% !important;
+      }
+
+      /* Página de Eventos (/events) no modo vertical — jogador + placar + eventos sem sair da tela */
+      .de-page {
+        position: relative !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        overflow-y: auto !important;
+        padding: calc(54px + env(safe-area-inset-top, 0px)) 10px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+
+      .de-topbar {
+        position: absolute !important;
+        top: calc(8px + env(safe-area-inset-top, 0px)) !important;
+        left: 10px !important;
+        z-index: 30 !important;
+        min-height: 40px !important;
+        max-height: none !important;
+        padding: 0 !important;
+      }
+
+      .de-back {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+        border-radius: 999px !important;
+      }
+
+      .de-grid {
+        flex-direction: column-reverse !important;
+        flex: none !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+
+      .de-grid--equal .de-col,
+      .de-col {
+        flex: none !important;
+        width: 100% !important;
+        height: auto !important;
+        margin-left: 0 !important;
+        margin-top: 10px !important;
+      }
+
+      .de-right-fixed {
+        height: auto !important;
+        flex: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+      }
+
+      .de-right-half--player {
+        flex: none !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+      }
+
+      .de-player {
+        height: auto !important;
+        border-radius: 10px !important;
+        overflow: hidden !important;
+      }
+
+      .de-player__video {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        height: 210px !important;
+        min-height: 210px !important;
+        aspect-ratio: 16 / 9 !important;
+        background: #000 !important;
+      }
+
+      .de-player__video .depv-slot,
+      .de-player__video .depv-canvas:not(.de-fs-inapp),
+      .de-player__video .depv-canvas:not(.de-fs-inapp) > div,
+      .de-player__video .depv-canvas:not(.de-fs-inapp) .video-js,
+      .de-player__video .depv-canvas:not(.de-fs-inapp) video {
+        width: 100% !important;
+        height: 210px !important;
+        min-height: 210px !important;
+        max-height: 210px !important;
+      }
+
+      .depv-canvas.de-fs-inapp {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        z-index: 2147483647 !important;
+      }
+
+      .de-right-half--events {
+        flex: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: 210px !important;
+        padding-bottom: 6px !important;
+      }
+
+      .de-scroll {
+        max-height: 48vh !important;
+      }
+
+      /* Live TV / Catálogo vertical sem corte — Categorias SEMPRE à esquerda e grade à direita */
       .main-layout {
         height: 100vh !important;
         height: 100dvh !important;
@@ -366,8 +749,35 @@
         min-height: 0 !important;
       }
 
-      .main-layout > .d-flex.flex-grow-1:not(:has(.player-placeholder)) > .category-list-container,
+      .main-layout > .d-flex.flex-grow-1:not(:has(.player-placeholder)) > .category-list-container {
+        order: 1 !important;
+        flex: 0 0 34% !important;
+        width: 34% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+      }
+
+      .main-layout > .d-flex.flex-grow-1:not(:has(.player-placeholder)) > .movies-content {
+        order: 2 !important;
+        flex: 1 1 66% !important;
+        width: 66% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+
+      .main-layout > .d-flex.flex-grow-1:not(:has(.player-placeholder)) > .movies-content > .movies-grid-container {
+        width: 100% !important;
+        height: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+
       .main-layout > .d-flex.flex-grow-1:not(:has(.player-placeholder)) > .movies-grid-container {
+        order: 2 !important;
+        flex: 1 1 66% !important;
+        width: 66% !important;
         height: 100% !important;
         min-height: 0 !important;
       }
@@ -558,6 +968,55 @@
 
       .ep-card {
         width: 175px !important;
+      }
+
+      .lm-wrap {
+        --lm-card-w: 215px !important;
+        --lm-card-h: 92px !important;
+        --lm-label-h: 22px !important;
+      }
+
+      .lm-logo {
+        width: 32px !important;
+        height: 32px !important;
+      }
+
+      .lm-team-tag, .lm-time {
+        font-size: 0.72rem !important;
+      }
+
+      .lm-score {
+        font-size: 1.05rem !important;
+      }
+
+      .de-page {
+        padding: max(8px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px)) !important;
+      }
+
+      .de-topbar {
+        min-height: 38px !important;
+        max-height: none !important;
+      }
+
+      .de-back {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+      }
+
+      .snav {
+        --nav-w: 54px !important;
+        --icon-box: 30px !important;
+        padding-left: env(safe-area-inset-left, 0px) !important;
+      }
+
+      .sc-wrap {
+        padding-left: calc(58px + env(safe-area-inset-left, 0px)) !important;
+      }
+
+      .scv-card-land {
+        width: 185px !important;
       }
     }
 
