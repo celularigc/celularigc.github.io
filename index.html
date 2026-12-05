@@ -137,24 +137,48 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* Corrige botão Voltar (appbar) que ficava atrás do player / rounded-mask no Live TV */
+    /* Corrige botão Voltar (appbar) no Live TV, Filmes e Séries (evita sticky bug do iOS e compressão pelo flex-grow-1) */
     .appbar {
-      position: sticky !important;
-      top: 0 !important;
-      z-index: 80 !important;
-      padding-top: max(6px, env(safe-area-inset-top, 0px)) !important;
-      padding-left: max(12px, env(safe-area-inset-left, 0px)) !important;
-      padding-right: max(12px, env(safe-area-inset-right, 0px)) !important;
-      background: rgba(8, 10, 16, 0.94) !important;
+      position: relative !important;
+      top: auto !important;
+      flex: 0 0 auto !important;
+      z-index: 120 !important;
+      padding-top: max(10px, env(safe-area-inset-top, 10px)) !important;
+      padding-left: max(12px, env(safe-area-inset-left, 12px)) !important;
+      padding-right: max(12px, env(safe-area-inset-right, 12px)) !important;
+      background: rgba(8, 10, 16, 0.96) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    .main-layout:has(> .appbar) > .d-flex.flex-grow-1 {
+      flex: 1 1 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+    }
+
+    .appbar__left {
+      position: relative !important;
+      z-index: 125 !important;
+      pointer-events: auto !important;
     }
 
     .appbar__back {
       position: relative !important;
-      z-index: 82 !important;
-      min-width: 44px !important;
-      min-height: 44px !important;
+      z-index: 126 !important;
+      width: 46px !important;
+      height: 46px !important;
+      min-width: 46px !important;
+      min-height: 46px !important;
       touch-action: manipulation !important;
       cursor: pointer !important;
+    }
+
+    .appbar__brand {
+      cursor: pointer !important;
+      touch-action: manipulation !important;
+      min-height: 44px !important;
+      padding: 4px 10px 4px 2px !important;
     }
 
     /* Impede controles ocultos da Live TV de capturarem toque invisível */
@@ -196,6 +220,19 @@
       .sov-button:hover {
         background: transparent !important;
         color: #fff !important;
+      }
+
+      .appbar__back:hover {
+        background: rgba(255, 255, 255, 0.22) !important;
+        color: #f7f7f7 !important;
+        box-shadow: none !important;
+        transform: translateZ(0) !important;
+      }
+
+      .de-back:hover {
+        background: #0f1116 !important;
+        color: #e9ebf6 !important;
+        transform: none !important;
       }
 
       .sov-button:active {
